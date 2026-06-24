@@ -1,0 +1,5 @@
+# Allow images to be served directly
+# Block PHP execution inside uploads folder for security
+<FilesMatch "\.(php|php3|php4|php5|phtml)$">
+    Deny from all
+</FilesMatch>

@@ -1,0 +1,15 @@
+DirectoryIndex index.html index.php
+Options -MultiViews
+RewriteEngine On
+
+# Serve real files and directories directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route /api/* to index.php
+RewriteCond %{REQUEST_URI} ^/api [NC]
+RewriteRule ^ index.php [L,QSA]
+
+# Everything else → React
+RewriteRule ^ index.html [L]
